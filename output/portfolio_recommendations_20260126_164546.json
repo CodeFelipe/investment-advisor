@@ -1,0 +1,21 @@
+{
+  "user_profile": {
+    "initial_capital": 1500000.0,
+    "monthly_contribution": 200.0,
+    "time_horizon": 5,
+    "risk_tolerance": "aggressive",
+    "target_stocks": 75.0,
+    "target_crypto": 17.5,
+    "target_bonds": 7.5,
+    "markets": [
+      "US",
+      "Global",
+      "Emerging"
+    ]
+  },
+  "recommendations": [],
+  "total_score": 0.0,
+  "expected_return": null,
+  "expected_risk": null,
+  "rebalancing_date": "2026-01-26 16:45:46.600346"
+}

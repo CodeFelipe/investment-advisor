@@ -1,0 +1,26 @@
+{
+  "name": "Dinámico?",
+  "fund_type": "A",
+  "administrative_commission": 0.0,
+  "insurance_premium": 0.0,
+  "asset_composition": {
+    "stocks": 30.6,
+    "bonds": 0.0,
+    "cash": 0.0,
+    "other": 69.4
+  },
+  "historical_returns": {
+    "one_year": null,
+    "three_year": null,
+    "five_year": null,
+    "ten_year": null
+  },
+  "risk_metrics": {
+    "volatility": null,
+    "sharpe_ratio": null,
+    "max_drawdown": null,
+    "beta": null
+  },
+  "strategy_description": "de inversión: Estrategia de inversión: Estrategia de inversión: Estrategia de inversión: Estrategia de inversión:\nInvierte hasta un 10% Invierte hasta un 30% Invierte hasta un 50% Invierte hasta un 70% Invierte hasta un 90%\nen RV y un 100% en RF. en RV y un 90% en RF. en RV y un 65% en RF. en RV y un 50% en RF. en RV y un 30% en RF.\nCostos por serie*: Costos por serie*: Costos por serie*: Costos por serie*: Costos por serie*:\nA: hasta 2,20% A: hasta 2,60% A: hasta 3,30% A: hasta 3,65% A: hasta 4",
+  "extracted_date": "2026-01-26 16:45:34.125323"
+}

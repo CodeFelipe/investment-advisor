@@ -9,7 +9,7 @@ import yfinance as yf
 from alpha_vantage.timeseries import TimeSeries
 from dotenv import load_dotenv
 
-from data_models import Investment
+from .data_models import Investment
 
 # Load environment variables
 load_dotenv()

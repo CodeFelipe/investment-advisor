@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Optional, Dict, List
 from datetime import datetime
 
-from data_models import APVFund, AssetComposition, HistoricalReturns, RiskMetrics
+from .data_models import APVFund, AssetComposition, HistoricalReturns, RiskMetrics
 
 
 class PDFProcessor:

@@ -15,11 +15,11 @@ import json
 # Add src directory to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
-from data_models import UserProfile
-from pdf_processor import PDFProcessor
-from api_manager import APIManager
-from fund_analyzer import FundAnalyzer
-from portfolio_optimizer import PortfolioOptimizer
+from src.data_models import UserProfile
+from src.pdf_processor import PDFProcessor
+from src.api_manager import APIManager
+from src.fund_analyzer import FundAnalyzer
+from src.portfolio_optimizer import PortfolioOptimizer
 
 
 class InvestmentAdvisor:

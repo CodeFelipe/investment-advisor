@@ -6,11 +6,11 @@ import numpy as np
 import pandas as pd
 from datetime import datetime
 
-from data_models import (
+from .data_models import (
     UserProfile, Investment, PortfolioRecommendation, 
     PortfolioAllocation
 )
-from api_manager import APIManager
+from .api_manager import APIManager
 
 
 class PortfolioOptimizer:

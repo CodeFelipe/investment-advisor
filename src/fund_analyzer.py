@@ -3,7 +3,7 @@ APV Fund Analyzer for comparing and scoring funds.
 """
 from typing import List, Dict, Optional
 import pandas as pd
-from data_models import APVFund, RiskMetrics
+from .data_models import APVFund, RiskMetrics
 
 
 class FundAnalyzer:
