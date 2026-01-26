@@ -35,7 +35,11 @@ class InvestmentAdvisor:
         self.pdf_processor = PDFProcessor()
         self.api_manager = APIManager()
         self.fund_analyzer = FundAnalyzer()
-        self.portfolio_optimizer = PortfolioOptimizer(self.api_manager)
+        
+        # Get optimization settings from config
+        optimization_config = self.config.get('optimization', {})
+        min_position_size = optimization_config.get('min_position_size', 2.0)
+        self.portfolio_optimizer = PortfolioOptimizer(self.api_manager, min_position_size)
         
         print("Investment Advisor System initialized")
     

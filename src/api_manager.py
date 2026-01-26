@@ -149,8 +149,14 @@ class APIManager:
             
             # Get more details
             detail_url = f"https://api.coingecko.com/api/v3/coins/{crypto_id}"
-            detail_response = requests.get(detail_url)
-            detail_data = detail_response.json()
+            try:
+                detail_response = requests.get(detail_url)
+                detail_response.raise_for_status()
+                detail_data = detail_response.json()
+            except Exception as e:
+                print(f"Error getting crypto details for {crypto_id}: {e}")
+                # Use basic data if details fail
+                detail_data = {'symbol': crypto_id, 'name': crypto_id}
             
             return Investment(
                 symbol=detail_data.get('symbol', crypto_id).upper(),

@@ -16,8 +16,9 @@ from .api_manager import APIManager
 class PortfolioOptimizer:
     """Generate and optimize portfolio recommendations."""
     
-    def __init__(self, api_manager: APIManager):
+    def __init__(self, api_manager: APIManager, min_position_size: float = 2.0):
         self.api_manager = api_manager
+        self.min_position_size = min_position_size
         
         # Default investment universe
         self.default_stocks = [
@@ -254,9 +255,9 @@ class PortfolioOptimizer:
                 weight = score / total_score
                 allocation = target_pct * weight
                 
-                # Ensure minimum allocation of 2%
-                if allocation < 2:
-                    allocation = 2
+                # Ensure minimum allocation (configurable)
+                if allocation < self.min_position_size:
+                    allocation = self.min_position_size
                 
                 allocations.append((asset, allocation, score))
         
@@ -268,8 +269,9 @@ class PortfolioOptimizer:
                 for asset, alloc, score in allocations
             ]
             return normalized
-        
-        return allocations
+        else:
+            # No valid allocations found - return empty list
+            return []
     
     def _generate_reasoning(
         self,

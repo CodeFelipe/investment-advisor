@@ -170,7 +170,8 @@ class PDFProcessor:
                         # Look for percentage in the row
                         for cell in row:
                             if cell:
-                                match = re.search(r'([0-9.,]+)\s*%?', str(cell))
+                                # More restrictive pattern to avoid invalid numbers
+                                match = re.search(r'(\d+(?:[.,]\d+)?)\s*%?', str(cell))
                                 if match:
                                     try:
                                         value = float(match.group(1).replace(',', '.'))
