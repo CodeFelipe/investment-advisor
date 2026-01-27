@@ -1,0 +1,35 @@
+# User Profile Configuration
+user_profile:
+  initial_capital_clp: 1500000  # $1.5M CLP
+  monthly_contribution_usd: 200
+  time_horizon_years: 5
+  risk_tolerance: "aggressive"  # conservative, moderate, aggressive
+  
+  # Target allocation percentages
+  target_allocation:
+    stocks: 75
+    crypto: 17.5
+    bonds: 7.5
+    
+  markets:
+    - "US"
+    - "Global"
+    - "Emerging"
+  
+  asset_types:
+    - "stocks"
+    - "bonds"
+    - "crypto"
+    - "etf"
+
+# Portfolio optimization settings
+optimization:
+  rebalancing_frequency_days: 30
+  min_position_size: 1.0  # minimum 1% position
+  max_position_size: 20.0  # maximum 20% position
+  
+# Risk thresholds
+risk:
+  max_volatility: 0.25
+  min_sharpe_ratio: 0.5
+  max_correlation: 0.8
