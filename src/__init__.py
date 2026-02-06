@@ -13,6 +13,7 @@ from .pdf_processor import PDFProcessor
 from .api_manager import APIManager
 from .fund_analyzer import FundAnalyzer
 from .portfolio_optimizer import PortfolioOptimizer
+from .web_scraper import WebScraper
 
 __all__ = [
     'AssetComposition',
@@ -27,4 +28,5 @@ __all__ = [
     'APIManager',
     'FundAnalyzer',
     'PortfolioOptimizer',
+    'WebScraper',
 ]
