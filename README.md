@@ -116,7 +116,45 @@ python main.py recommend --assets AAPL MSFT GOOGL BTC ETH
 python main.py market
 ```
 
-#### 5. Análisis Completo con PDFs Específicos
+#### 5. Consultar Variación de Acciones
+
+Muestra la variación porcentual de una lista de acciones en distintos horizontes de tiempo: **1D, 5D, 1M, 3M, 6M, YTD, 1Y**. La tabla se puede ordenar por cualquier columna.
+
+Con la lista predeterminada (ABBV, APH, CRSP, KMB, KMI, PLD, VALE):
+```bash
+python main.py variation
+```
+
+Con tickers personalizados:
+```bash
+python main.py variation --tickers AAPL MSFT GOOGL AMZN
+```
+
+Ordenar por rentabilidad a 1 año:
+```bash
+python main.py variation --sort-by 1Y
+```
+
+**Ejemplo de salida:**
+```
+============================================================
+Stock Variation Summary
+Tickers: ABBV, APH, CRSP, KMB, KMI, PLD, VALE
+============================================================
+
+ Ticker                      Name      1D      5D      1M      3M      6M     YTD      1Y
+   CRSP    CRISPR Therapeutics AG  +1.50%  +3.20% +12.50% +18.40%  +5.10% +10.20% +35.60%
+    APH          Amphenol Corp  A  +0.80%  +2.10%  +8.30% +15.20% +22.40% +14.50% +28.90%
+   ABBV         AbbVie Inc.        +0.30%  +1.50%  +5.20%  +9.80% +14.20%  +8.40% +18.30%
+    KMI    Kinder Morgan Inc.      -0.10%  +0.80%  +3.40%  +7.10% +11.50%  +5.20% +14.80%
+    PLD    Prologis Inc.           -0.50%  -1.20%  +1.80%  +4.50%  +6.30%  +3.10%  +9.20%
+    KMB    Kimberly-Clark Corp     -0.20%  -0.90%  +0.50%  +2.10%  +3.80%  +1.40%  +6.50%
+   VALE    Vale S.A.               -1.10%  -2.40%  -3.20%  -5.60%  -8.40%  -4.20%  -9.80%
+```
+
+> **Nota**: Los valores mostrados son ejemplos ilustrativos. Los datos reales se obtienen en tiempo real desde Yahoo Finance mediante yfinance. Si un ticker es inválido o no hay datos disponibles, la celda muestra `N/A`.
+
+#### 6. Análisis Completo con PDFs Específicos
 
 ```bash
 python main.py analyze --pdfs fund1.pdf fund2.pdf
@@ -139,12 +177,14 @@ investment-advisor/
 │   ├── pdf_processor.py  # Extracción de datos de PDFs
 │   ├── api_manager.py    # Gestión de APIs financieras
 │   ├── fund_analyzer.py  # Análisis de fondos APV
-│   └── portfolio_optimizer.py  # Motor de optimización
+│   ├── portfolio_optimizer.py  # Motor de optimización
+│   └── stock_variation.py      # Variación de acciones por horizonte temporal
 │
 ├── tests/                # Tests unitarios
 │   ├── test_data_models.py
 │   ├── test_pdf_processor.py
-│   └── test_fund_analyzer.py
+│   ├── test_fund_analyzer.py
+│   └── test_stock_variation.py
 │
 └── output/               # Directorio para outputs (creado automáticamente)
     ├── fund_*.json      # Datos extraídos de fondos

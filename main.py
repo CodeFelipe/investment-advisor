@@ -20,6 +20,11 @@ from src.pdf_processor import PDFProcessor
 from src.api_manager import APIManager
 from src.fund_analyzer import FundAnalyzer
 from src.portfolio_optimizer import PortfolioOptimizer
+from src.stock_variation import (
+    DEFAULT_TICKERS,
+    get_stock_variations,
+    format_variation_table,
+)
 
 
 class InvestmentAdvisor:
@@ -204,6 +209,31 @@ class InvestmentAdvisor:
             print(f"  Change: {change_str}")
             print()
     
+    def get_stock_variation_summary(
+        self, tickers: list = None, sort_by: str = "1M"
+    ) -> None:
+        """
+        Fetch and display percentage-variation table for a list of stock tickers
+        across standard time horizons: 1D, 5D, 1M, 3M, 6M, YTD, 1Y.
+
+        Args:
+            tickers: List of ticker symbols. Defaults to the built-in watchlist
+                     (ABBV, APH, CRSP, KMB, KMI, PLD, VALE).
+            sort_by: Column to sort the table by in descending order (default "1M").
+        """
+        if not tickers:
+            tickers = DEFAULT_TICKERS
+
+        print(f"\n{'='*60}")
+        print("Stock Variation Summary")
+        print(f"Tickers: {', '.join(tickers)}")
+        print(f"{'='*60}\n")
+
+        df = get_stock_variations(tickers)
+        table = format_variation_table(df, sort_by=sort_by)
+        print(table)
+        print()
+
     def run_full_analysis(self, pdf_paths: list = None) -> None:
         """
         Run complete analysis including PDF processing and recommendations.
@@ -266,6 +296,27 @@ def main():
     # Market overview command
     subparsers.add_parser('market', help='Display market overview')
     
+    # Stock variation command
+    variation_parser = subparsers.add_parser(
+        'variation',
+        help='Show percentage variation for a list of stocks across multiple time horizons'
+    )
+    variation_parser.add_argument(
+        '--tickers',
+        nargs='+',
+        default=None,
+        help=(
+            'Stock ticker symbols to analyse '
+            '(default: ABBV APH CRSP KMB KMI PLD VALE)'
+        )
+    )
+    variation_parser.add_argument(
+        '--sort-by',
+        default='1M',
+        choices=['1D', '5D', '1M', '3M', '6M', 'YTD', '1Y'],
+        help='Column to sort the results by in descending order (default: 1M)'
+    )
+
     # Full analysis command
     full_parser = subparsers.add_parser('analyze', help='Run full analysis')
     full_parser.add_argument(
@@ -288,6 +339,8 @@ def main():
         advisor.generate_portfolio_recommendations(args.assets)
     elif args.command == 'market':
         advisor.get_market_overview()
+    elif args.command == 'variation':
+        advisor.get_stock_variation_summary(args.tickers, args.sort_by)
     elif args.command == 'analyze':
         advisor.run_full_analysis(args.pdfs)
     else:
