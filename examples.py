@@ -15,7 +15,8 @@ from src import (
     APIManager,
     FundAnalyzer,
     PortfolioOptimizer,
-    UserProfile
+    UserProfile,
+    WebScraper
 )
 
 
@@ -156,6 +157,78 @@ def example_portfolio_generation():
         print("This is expected in environments with limited internet access.")
 
 
+def example_web_scraping():
+    """Example: Scrape and analyze content from a web page."""
+    print("\n" + "="*60)
+    print("EXAMPLE 5: Web Page Scraping")
+    print("="*60 + "\n")
+    
+    scraper = WebScraper()
+    
+    # Create a sample HTML file for demonstration
+    sample_html = """
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Investment Fund Bonus Policy</title>
+        <meta name="description" content="Bonus policy for investment funds">
+    </head>
+    <body>
+        <h1>Investment Fund Bonus Policy</h1>
+        <h2>Overview</h2>
+        <p>This document outlines the bonus structure for high-performing funds.</p>
+        
+        <h2>Performance Criteria</h2>
+        <ul>
+            <li>Minimum 5-year investment period</li>
+            <li>Returns above benchmark by 2%</li>
+            <li>Low volatility (< 15% annual)</li>
+        </ul>
+        
+        <h3>Fee Structure</h3>
+        <p>Administrative fee: 0.95%</p>
+        <p>Performance fee: 10% above hurdle rate</p>
+        
+        <h2>Contact</h2>
+        <p>For more information, contact our team.</p>
+    </body>
+    </html>
+    """
+    
+    # Parse the HTML
+    soup = scraper.parse_html(sample_html)
+    
+    if soup:
+        # Extract metadata
+        metadata = scraper.extract_metadata(soup)
+        print("✓ Metadata extracted:")
+        print(f"  Title: {metadata.get('title', 'N/A')}")
+        print(f"  Description: {metadata.get('description', 'N/A')}")
+        
+        # Extract headings
+        headings = scraper.extract_headings(soup)
+        print(f"\n✓ Document structure ({len(headings)} headings):")
+        for h in headings:
+            indent = "  " * h['level']
+            print(f"{indent}H{h['level']}: {h['text']}")
+        
+        # Extract text
+        text = scraper.extract_text(soup)
+        print(f"\n✓ Content extracted: {len(text)} characters")
+        
+        # Search for specific patterns
+        print("\n✓ Searching for fee information:")
+        fee_matches = scraper.search_text({'text': text}, r'\d+\.?\d*%')
+        for match in fee_matches:
+            print(f"  - {match}")
+        
+        print("\n✓ Web scraping example completed successfully!")
+        print("\nNote: In production, use scraper.scrape_page(url) to fetch from web.")
+        print("Example: content = scraper.scrape_page('https://example.com')")
+    else:
+        print("✗ Failed to parse HTML")
+
+
 def main():
     """Run all examples."""
     print("\n" + "="*60)
@@ -173,6 +246,9 @@ def main():
     
     # Example 4: Portfolio Generation
     example_portfolio_generation()
+    
+    # Web scraping example
+    example_web_scraping()
     
     print("\n" + "="*60)
     print("EXAMPLES COMPLETED")

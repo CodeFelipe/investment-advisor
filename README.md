@@ -14,14 +14,25 @@ Sistema inteligente de asesor de inversiones global con análisis automatizado d
   - Métricas de riesgo y volatilidad
   - Descripción de estrategia de inversión
 
-### 2. **Integración con APIs Financieras**
+### 2. **Procesamiento de Documentos Web**
+- Extracción de contenido desde páginas web
+- Análisis de documentos de políticas de bonos y fondos
+- Capacidades incluyen:
+  - Extracción de texto limpio y estructurado
+  - Identificación de encabezados y jerarquía de documento
+  - Extracción de metadatos (título, descripción, etc.)
+  - Búsqueda de patrones con soporte de expresiones regulares
+  - Exportación a formato de texto
+  - Análisis de enlaces y estructura de página
+
+### 3. **Integración con APIs Financieras**
 - **yfinance**: Precios de acciones y ETFs
 - **Alpha Vantage**: Datos históricos y cotizaciones
 - **CoinGecko**: Datos de criptomonedas
 - Información de mercados globales
 - Datos históricos y métricas de rendimiento
 
-### 3. **Motor de Análisis de Inversiones**
+### 4. **Motor de Análisis de Inversiones**
 - Análisis de perfil de usuario:
   - Capital inicial: $1.5M CLP
   - Contribución mensual: $200 USD
@@ -30,7 +41,7 @@ Sistema inteligente de asesor de inversiones global con análisis automatizado d
 - Evaluación y puntuación de activos
 - Comparación de fondos APV
 
-### 4. **Sistema de Recomendaciones**
+### 5. **Sistema de Recomendaciones**
 - Generación de portafolio personalizado
 - Puntuación y ranking de inversiones
 - Sugerencias de asignación óptima
@@ -99,7 +110,19 @@ python main.py process-pdf "Revista Consolidada Diciembre 2025 - Serie A (1).pdf
 python main.py compare-funds fund1.pdf fund2.pdf fund3.pdf
 ```
 
-#### 3. Generar Recomendaciones de Portafolio
+#### 3. Procesar Documento Web
+
+```bash
+python main.py process-url "https://documents.example.com/legal-general-bonus-policy"
+```
+
+Este comando:
+- Descarga y analiza el contenido de la página web
+- Extrae metadatos, encabezados y texto estructurado
+- Identifica enlaces y estructura del documento
+- Exporta el contenido a un archivo de texto
+
+#### 4. Generar Recomendaciones de Portafolio
 
 ```bash
 python main.py recommend
@@ -110,13 +133,13 @@ Con activos específicos:
 python main.py recommend --assets AAPL MSFT GOOGL BTC ETH
 ```
 
-#### 4. Ver Panorama de Mercado
+#### 5. Ver Panorama de Mercado
 
 ```bash
 python main.py market
 ```
 
-#### 5. Análisis Completo con PDFs Específicos
+#### 6. Análisis Completo con PDFs Específicos
 
 ```bash
 python main.py analyze --pdfs fund1.pdf fund2.pdf
@@ -137,6 +160,7 @@ investment-advisor/
 ├── src/                  # Código fuente
 │   ├── data_models.py    # Modelos de datos (Pydantic)
 │   ├── pdf_processor.py  # Extracción de datos de PDFs
+│   ├── web_scraper.py    # Extracción de contenido web
 │   ├── api_manager.py    # Gestión de APIs financieras
 │   ├── fund_analyzer.py  # Análisis de fondos APV
 │   └── portfolio_optimizer.py  # Motor de optimización
@@ -144,10 +168,12 @@ investment-advisor/
 ├── tests/                # Tests unitarios
 │   ├── test_data_models.py
 │   ├── test_pdf_processor.py
+│   ├── test_web_scraper.py
 │   └── test_fund_analyzer.py
 │
 └── output/               # Directorio para outputs (creado automáticamente)
     ├── fund_*.json      # Datos extraídos de fondos
+    ├── web_content_*.txt # Contenido extraído de páginas web
     ├── portfolio_*.json # Recomendaciones de portafolio
     └── *.csv            # Comparaciones y reportes
 ```

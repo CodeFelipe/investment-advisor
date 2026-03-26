@@ -20,6 +20,7 @@ from src.pdf_processor import PDFProcessor
 from src.api_manager import APIManager
 from src.fund_analyzer import FundAnalyzer
 from src.portfolio_optimizer import PortfolioOptimizer
+from src.web_scraper import WebScraper
 
 
 class InvestmentAdvisor:
@@ -35,6 +36,7 @@ class InvestmentAdvisor:
         self.pdf_processor = PDFProcessor()
         self.api_manager = APIManager()
         self.fund_analyzer = FundAnalyzer()
+        self.web_scraper = WebScraper()
         
         # Get optimization settings from config
         optimization_config = self.config.get('optimization', {})
@@ -204,6 +206,84 @@ class InvestmentAdvisor:
             print(f"  Change: {change_str}")
             print()
     
+    def process_web_url(self, url: str) -> None:
+        """
+        Process and extract content from a web URL.
+        
+        Args:
+            url: The URL to process
+        """
+        print(f"\n{'='*60}")
+        print(f"Processing Web URL: {url}")
+        print(f"{'='*60}\n")
+        
+        # Scrape the web page
+        content = self.web_scraper.scrape_page(url)
+        
+        if not content:
+            print("Error: Could not fetch or parse the web page")
+            return
+        
+        # Display metadata
+        metadata = content.get('metadata', {})
+        if metadata:
+            print("Page Metadata:")
+            if 'title' in metadata:
+                print(f"  Title: {metadata['title']}")
+            if 'description' in metadata:
+                print(f"  Description: {metadata['description']}")
+            print()
+        
+        # Display headings structure
+        headings = content.get('headings', [])
+        if headings:
+            print(f"Document Structure ({len(headings)} headings):")
+            for heading in headings[:10]:  # Show first 10 headings
+                indent = "  " * heading['level']
+                print(f"{indent}H{heading['level']}: {heading['text']}")
+            if len(headings) > 10:
+                print(f"  ... and {len(headings) - 10} more headings")
+            print()
+        
+        # Display text preview
+        text = content.get('text', '')
+        if text:
+            lines = text.split('\n')
+            non_empty_lines = [line for line in lines if line.strip()]
+            
+            print(f"Content Preview (first 20 lines):")
+            print("-" * 60)
+            for line in non_empty_lines[:20]:
+                print(line)
+            
+            if len(non_empty_lines) > 20:
+                print(f"\n... and {len(non_empty_lines) - 20} more lines")
+            print("-" * 60)
+            print(f"\nTotal content: {len(non_empty_lines)} lines, {len(text)} characters")
+        
+        # Display links summary
+        links = content.get('links', [])
+        if links:
+            print(f"\nFound {len(links)} links on the page")
+        
+        # Export to text file
+        timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+        # Create safe filename from URL
+        safe_filename = url.replace('https://', '').replace('http://', '').replace('/', '_').replace(':', '_')
+        if len(safe_filename) > 100:
+            safe_filename = safe_filename[:100]
+        
+        output_file = self.output_dir / f"web_content_{safe_filename}_{timestamp}.txt"
+        
+        if self.web_scraper.export_to_text(content, str(output_file)):
+            print(f"\nContent exported to: {output_file}")
+        else:
+            print("\nWarning: Could not export content to file")
+        
+        print(f"\n{'='*60}")
+        print("Web page processing complete!")
+        print(f"{'='*60}")
+    
     def run_full_analysis(self, pdf_paths: list = None) -> None:
         """
         Run complete analysis including PDF processing and recommendations.
@@ -266,6 +346,10 @@ def main():
     # Market overview command
     subparsers.add_parser('market', help='Display market overview')
     
+    # Web URL processing command
+    web_parser = subparsers.add_parser('process-url', help='Process and extract content from a web URL')
+    web_parser.add_argument('url', help='URL to process')
+    
     # Full analysis command
     full_parser = subparsers.add_parser('analyze', help='Run full analysis')
     full_parser.add_argument(
@@ -288,6 +372,8 @@ def main():
         advisor.generate_portfolio_recommendations(args.assets)
     elif args.command == 'market':
         advisor.get_market_overview()
+    elif args.command == 'process-url':
+        advisor.process_web_url(args.url)
     elif args.command == 'analyze':
         advisor.run_full_analysis(args.pdfs)
     else:
